@@ -38,6 +38,7 @@ Reference development versions were Apple Silicon macOS, LLVM 23.1.7, CPython 3.
 | `make check` | None | Assemble the three modules and trampoline, test framing and emulate button scans |
 | `make mac` | Apple tools | Passive USB registry observer |
 | `make mock` | Kit and libusb headers | Simulated USB transfers with injected faults |
+| `make replay` | Original ZIP, libusb headers and pefile | Compare the C mock with the x86 updater libraries and ARM ID routine |
 | `make backup` | Kit | Reader emulator, Go tests and `build/backup-reader` |
 | `make full-reader` | Kit | Optional long simulation of both orders over synthetic 8 MiB data |
 | `make ram` | Kit and private stock dump | Unified emulator, Go tests and `build/timebox` |
@@ -46,7 +47,9 @@ Reference development versions were Apple Silicon macOS, LLVM 23.1.7, CPython 3.
 
 ### Original inputs
 
-Use your own **original TimeBox** firmware update kit or ask [Divoom support](https://divoom.com/pages/faqs) for the legacy USB update package. Availability is unconfirmed. Look for an individual ZIP containing `producer_ak10xxC_spi.bin`, or supply that file directly. Neither the installed application nor a main firmware package by itself is that helper. No Windows program is launched. The loader must be exactly 51,596 bytes with SHA-256
+Download [Divoom TimeBox16M 170904.zip](../README.md#original-usb-update-kit) as an individual ZIP. If the Dropbox preview shows the contents of the Divoom TimeBox folder, download the original ZIP itself. Repacking the folder changes the digest. The verified archive is 39,198,193 bytes. Compare its SHA-256 with the [16M entry](emulation.md#optional-updater-trace-replay).
+
+**The kit label describes the update package.** It does not identify your flash chip. Do not start BurnTool.exe or install its firmware image. The normal build extracts only `Divoom TimeBox/producer_ak10xxC_spi.bin` from the ZIP. You can also supply that extracted file directly for all builds except the optional DLL replay. The loader must be exactly 51,596 bytes with SHA-256
 
 ```text
 16e8f88e37f93f3a061e6f3253e4b4ea7f7e9b57de26a93b4e9b0b9ace1afa78
@@ -55,7 +58,8 @@ Use your own **original TimeBox** firmware update kit or ask [Divoom support](ht
 Use absolute paths to your own files. All examples assume the repository root unless stated otherwise.
 
 ```sh
-export TIMEBOX_KIT="$HOME/Downloads/producer_ak10xxC_spi.bin"
+export TIMEBOX_KIT="$HOME/Downloads/Divoom TimeBox16M 170904.zip"
+shasum -a 256 "$TIMEBOX_KIT"
 make mock
 make backup
 ```

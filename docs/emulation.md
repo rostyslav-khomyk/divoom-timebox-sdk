@@ -30,7 +30,7 @@ With [private inputs](setup.md), `make ram` also boots the helper, exercises rep
 
 ## Optional updater trace replay
 
-This historical cross-check requires an original unmodified ZIP containing both Windows libraries. A standalone producer suffices for all other builds. [replay_kit.py](../tools/replay_kit.py) accepts just these two archived package digests.
+Use the [original vendor ZIP](../README.md#original-usb-update-kit) without unpacking it. This cross-check needs both Windows libraries. A standalone producer suffices for all other builds. [replay_kit.py](../tools/replay_kit.py) accepts just these two archived package digests.
 
 | Kit label | SHA-256 |
 |---|---|
@@ -38,9 +38,17 @@ This historical cross-check requires an original unmodified ZIP containing both 
 | 16M | `d08e5fb62e9dfad477ccb3ae22067ccb116bc074bb1b4a71d1ea4949a17b1c81` |
 
 ```sh
+export TIMEBOX_KIT="$HOME/Downloads/Divoom TimeBox16M 170904.zip"
 python -m pip install pefile==2024.8.26
-make mock
-python tools/replay_kit.py "$TIMEBOX_KIT"
+make replay
+```
+
+The verified 16M archive produced these final lines after the C mock passed 13 injected failure cases.
+
+```text
+12 x 4096 + 2496 transferred, including 52 bytes of padding.
+DLL and C traces match with full tail verification and repeated ID query.
+ARM startup + SPI mode + two ID queries passed for seven synthetic IDs.
 ```
 
 The x86 model maps transc.dll and USBTransc.dll at separate addresses. It intercepts file access, channel state and SCSI transfers in memory. It never invokes a Windows executable or a live USB interface. The vendor transfer compared only the first twelve full blocks. The model separately requests the final 2,496 bytes. The SDK's C mock requires that tail comparison before the jump, then checks the ID twice. A second Unicorn instance executes producer code on ARM against seven synthetic IDs. The sizes and command ordering should match after accounting for the extra comparison and ID query. This test is deliberately outside the default suite.

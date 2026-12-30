@@ -27,6 +27,12 @@ make check
 
 The example assembles [the on-device controller](firmware/ctrl_ext.S), enters Thumb code at `0x0082300d` and drives three simulated switch columns. The eight expected masks include `0x008` for Volume − and `0x200` for Power. You can edit the scanner and see which checks fail. No USB access, account, cloud service or proprietary files are needed for this exercise.
 
+## Original USB update kit
+
+[Divoom TimeBox16M 170904.zip on Dropbox](https://www.dropbox.com/scl/fo/4rkajeqkyuq5edwbvctnz/AHMffXn8r_p28j9FkFxarPU/TimeBox/Divoom%20TimeBox16M%20170904.zip?e=8&file_subpath=%2FDivoom+TimeBox&rlkey=byvsc1fktk5lt386pquupcuv0&dl=0) · [Verify the archive and replay its USB transfers](docs/emulation.md#optional-updater-trace-replay)
+
+Download the individual ZIP and keep it outside this repository. The 8M and 16M kits share the same USB loader. **Do not flash the 16M firmware onto an 8 MiB speaker.** The SDK reads the loader directly from the archive. Leave BurnTool.exe closed. The [Mac setup guide](docs/setup.md#original-inputs) explains which files each build needs.
+
 ## How it fits together
 
 ```mermaid

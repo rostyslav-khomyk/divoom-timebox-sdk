@@ -6,7 +6,7 @@ export LLVM_BIN ?= $(shell brew --prefix llvm)/bin
 export GOPROXY := off
 export CGO_ENABLED := 0
 ARM := GOOS=linux GOARCH=arm GOARM=7 go build -buildvcs=false -trimpath -ldflags="-s -w"
-.PHONY: check mac mock inputs backup ram verify export full-reader
+.PHONY: check mac mock replay inputs backup ram verify export full-reader
 .DEFAULT_GOAL := check
 
 check:
@@ -23,6 +23,9 @@ inputs:
 mock: inputs
 	/usr/bin/clang -std=c11 -O2 -Wall -Wextra -Werror -D_DARWIN_C_SOURCE -I"$$(brew --prefix libusb)/include/libusb-1.0" -Dusleep=mock_sleep mac/test.c mac/probe.c mac/usb.c -o build/mock
 	build/mock build/producer.bin
+
+replay: mock
+	$(PY) tools/replay_kit.py "$$TIMEBOX_KIT"
 
 backup: inputs
 	$(PY) backup/simulate.py
