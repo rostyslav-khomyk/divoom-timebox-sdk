@@ -49,7 +49,7 @@ flowchart LR
 
 Button scanning, debounce, screen drawing and radio controls run on the speaker. A host supplies application data, audio and clock synchronization. The original update helper supplies low-level services to the firmware. [The build](Makefile) verifies the owner's copy and combines it locally with the code in this repository.
 
-**All Make targets are offline.** The USB host utilities are separate programs. The current transport targets 32-bit ARM Linux and a specific USB topology. macOS handles compilation, emulation, analysis and passive USB observation. No permanent installation is required to try the firmware.
+**All Make targets are offline.** The USB host utilities are separate programs. The [Linux backup reader](docs/backup.md#linux-backup-reader) detects USB ports and disks automatically and supports native and cross-builds. Full hardware validation is ongoing. The application and flash writer still target 32-bit ARM Linux and a specific USB topology. macOS handles compilation, emulation, analysis and passive USB observation. No permanent installation is required to try the firmware.
 
 > [!WARNING]
 > Flash writes can leave the speaker unable to boot. Start with the emulator, preserve both full reads and test recovery before considering a write. Never use another speaker's dump. Do not initialize a disk offered by the operating system.

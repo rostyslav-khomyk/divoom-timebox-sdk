@@ -2,7 +2,12 @@
 SHELL := /bin/bash
 PY := python3 -B
 export PYTHONOPTIMIZE := 0
+ifeq ($(shell uname -s),Darwin)
 export LLVM_BIN ?= $(shell brew --prefix llvm)/bin
+else
+export LLVM_BIN ?= $(shell dirname "$$(command -v llvm-objcopy)")
+endif
+BACKUP_ARCH ?= $(shell go env GOHOSTARCH)
 export GOPROXY := off
 export CGO_ENABLED := 0
 ARM := GOOS=linux GOARCH=arm GOARM=7 go build -buildvcs=false -trimpath -ldflags="-s -w"
@@ -31,7 +36,7 @@ backup: inputs
 	$(PY) backup/simulate.py
 	umask 077; $(PY) backup/prepare.py backup
 	go test ./backup
-	umask 077; $(ARM) -o build/backup-reader ./backup
+	umask 077; GOOS=linux GOARCH=$(BACKUP_ARCH) go build -buildvcs=false -trimpath -ldflags="-s -w" -o build/backup-reader ./backup
 
 full-reader: inputs
 	$(PY) backup/simulate.py --full

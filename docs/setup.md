@@ -29,7 +29,7 @@ python examples/display.py
 
 The first successful run prints the unit test results, then the scanner's masks from Idle to Power. The display example prints a small shaded disc. The optional observer is now at `build/observe`. No physical device has been opened. In a new shell, repeat the activation, umask and LLVM export. The Makefile can discover LLVM through brew. On another build host, set `LLVM_BIN` to an absolute directory containing all four tools. The C observer uses macOS frameworks.
 
-Reference development versions were Apple Silicon macOS, LLVM 23.1.7, CPython 3.12, Unicorn 2.1.4 and Go 1.26.12. Go uses only the standard library. The module requires at least Go 1.22. The build targets the speaker with `arm-none-eabi -mcpu=arm926ej-s`. The Linux utilities use a separate `GOARCH=arm GOARM=7` build. Those executables cannot run on the speaker CPU.
+Reference development versions were Apple Silicon macOS, LLVM 23.1.7, CPython 3.12, Unicorn 2.1.4 and Go 1.26.12. Go uses only the standard library. The module requires at least Go 1.22. The build targets the speaker with `arm-none-eabi -mcpu=arm926ej-s`. The [portable backup reader](backup.md#linux-backup-reader) defaults to the build host CPU and accepts BACKUP_ARCH. The application and flash utilities use a separate `GOARCH=arm GOARM=7` build. Those executables cannot run on the speaker CPU.
 
 ## 2. Choose a build depth
 

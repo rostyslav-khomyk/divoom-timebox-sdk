@@ -23,7 +23,7 @@ The installed payload occupies 16 erase sectors. The trampoline and entry hook e
 
 ## Prerequisites
 
-- Verify the original model and [USB topology](backup.md). Confirm stable power, a data cable, no other client and no mounted sd storage. Test Volume − plus Power recovery **before** installation.
+- Verify the original model and [fixed ARMv7 USB topology](examples.md#2-run-firmware-from-ram). Confirm stable power, a data cable, no other client and no mounted sd storage. Test Volume − plus Power recovery **before** installation.
 - Produce two separate, matching 8 MiB reads of your own stock device. Keep copies off the USB host. A main-array backup is not an automatic recovery method.
 - Check the original BOOT prefix, table region, ramp and PROG hashes through `make verify`. Run the full RAM firmware successfully and confirm that the original application returns after a power cycle.
 - Confirm that the exact stock and candidate hashes below match. Different builds are intentionally unsupported. If the device loses power during a write, these hashes might both be wrong. The public tool will refuse a partial image.

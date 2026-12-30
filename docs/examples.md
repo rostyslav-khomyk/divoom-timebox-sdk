@@ -35,7 +35,7 @@ The last four lines require an attached running device. For an entirely offline 
 
 ## 2. Run firmware from RAM
 
-Follow [backup](backup.md) first. Use the same host, same dedicated private /run/timebox directory and the same topology. Return to a **fresh** `04d6:038e` session. Do not reuse the reader or verifier session. The examples below require Python 3 on the Linux host and use only its standard library.
+Follow [backup](backup.md) first. The application and flash utilities still require 32-bit ARMv7 Linux, USB bus 1 port `1-1`, empty LUN 0 at `/dev/sda` and no mounted sd devices. Confirm `build/backup-reader --detect` shows that topology. Use a private owner-only /run/timebox directory on the host and set BOX_HOST as in the SSH backup example. Return to a **fresh** `04d6:038e` session. Do not reuse the reader or verifier session. The examples below require Python 3 on the Linux host and use only its standard library.
 
 On the Mac, in the SDK checkout with TIMEBOX_KIT and TIMEBOX_DUMP set,
 
